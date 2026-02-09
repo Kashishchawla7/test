@@ -1,0 +1,12 @@
+{
+  "name": "BlueKaktus",
+  "displayName": "BlueKaktus",
+  "expo": {
+    "name": "BlueKaktus",
+    "slug": "bluekaktus",
+    "platforms": ["ios", "android", "web"],
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

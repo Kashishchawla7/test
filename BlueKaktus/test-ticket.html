@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test createTicket API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #0f1e3a 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(30, 58, 95, 0.8);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #60a5fa;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, 0.8);
+            color: #fff;
+            font-size: 14px;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        button {
+            background: #60a5fa;
+            color: #0a1628;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #3b82f6;
+        }
+        button:disabled {
+            background: #475569;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #475569;
+        }
+        .success {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+        .error {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+        pre {
+            color: #cbd5e1;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 12px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎫 Test createTicket API</h1>
+        <form id="ticketForm">
+            <div class="grid">
+                <div class="form-group">
+                    <label for="ticketNo">Ticket Number</label>
+                    <input type="text" id="ticketNo" name="ticketNo" placeholder="TKT-001">
+                </div>
+                <div class="form-group">
+                    <label for="reportDate">Report Date</label>
+                    <input type="date" id="reportDate" name="reportDate">
+                </div>
+                <div class="form-group">
+                    <label for="ticketType">Ticket Type</label>
+                    <select id="ticketType" name="ticketType">
+                        <option value="">Select type</option>
+                        <option value="Bug">Bug</option>
+                        <option value="Feature">Feature</option>
+                        <option value="Support">Support</option>
+                        <option value="Enhancement">Enhancement</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="module">Module</label>
+                    <input type="text" id="module" name="module" placeholder="e.g., Payment, Dashboard">
+                </div>
+                <div class="form-group">
+                    <label for="ticketPriority">Priority</label>
+                    <select id="ticketPriority" name="ticketPriority">
+                        <option value="">Select priority</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="clientName">Client Name</label>
+                    <input type="text" id="clientName" name="clientName" placeholder="Client Name">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="callDesc">Call Description</label>
+                <textarea id="callDesc" name="callDesc" placeholder="Describe the issue or request..."></textarea>
+            </div>
+            <div class="grid">
+                <div class="form-group">
+                    <label for="ticketStatus">Status</label>
+                    <select id="ticketStatus" name="ticketStatus">
+                        <option value="Open">Open</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="entryBy">Entry By</label>
+                    <input type="text" id="entryBy" name="entryBy" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="currOwner">Current Owner</label>
+                    <input type="text" id="currOwner" name="currOwner" placeholder="Assignee">
+                </div>
+                <div class="form-group">
+                    <label for="targetDate">Target Date</label>
+                    <input type="date" id="targetDate" name="targetDate">
+                </div>
+                <div class="form-group">
+                    <label for="clientTargetDate">Client Target Date</label>
+                    <input type="date" id="clientTargetDate" name="clientTargetDate">
+                </div>
+            </div>
+            <button type="submit" id="submitBtn">Create Ticket</button>
+        </form>
+        <div id="result"></div>
+    </div>
+
+    <script type="module">
+        const API_BASE_URL = 'http://localhost:3001/api';
+
+        async function request(endpoint, options = {}) {
+            const url = `${API_BASE_URL}${endpoint}`;
+            const response = await fetch(url, {
+                ...options,
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers,
+                },
+            });
+
+            if (!response.ok) {
+                const error = await response.json().catch(() => ({ error: response.statusText }));
+                throw new Error(error.error || `HTTP error! status: ${response.status}`);
+            }
+
+            return response.json();
+        }
+
+        async function createTicket(ticket) {
+            return request('/tickets', {
+                method: 'POST',
+                body: JSON.stringify(ticket),
+            });
+        }
+
+        const form = document.getElementById('ticketForm');
+        const resultDiv = document.getElementById('result');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Set today's date as default
+        document.getElementById('reportDate').valueAsDate = new Date();
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating...';
+            resultDiv.innerHTML = '';
+
+            const formData = new FormData(form);
+            const ticket = {
+                ticketNo: formData.get('ticketNo') || '',
+                reportDate: formData.get('reportDate') || '',
+                ticketType: formData.get('ticketType') || '',
+                module: formData.get('module') || '',
+                ticketPriority: formData.get('ticketPriority') || '',
+                callDesc: formData.get('callDesc') || '',
+                clientName: formData.get('clientName') || '',
+                ticketStatus: formData.get('ticketStatus') || 'Open',
+                entryBy: formData.get('entryBy') || '',
+                currOwner: formData.get('currOwner') || '',
+                targetDate: formData.get('targetDate') || '',
+                clientTargetDate: formData.get('clientTargetDate') || '',
+            };
+
+            try {
+                const result = await createTicket(ticket);
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    <h3 style="color: #10b981; margin-bottom: 10px;">✅ Ticket Created Successfully!</h3>
+                    <pre>${JSON.stringify(result, null, 2)}</pre>
+                `;
+                form.reset();
+                document.getElementById('reportDate').valueAsDate = new Date();
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <h3 style="color: #ef4444; margin-bottom: 10px;">❌ Error Creating Ticket</h3>
+                    <pre>${error.message}</pre>
+                `;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Ticket';
+            }
+        });
+    </script>
+</body>
+</html>
